@@ -1,0 +1,19 @@
+services:
+  claude:
+    build: .
+    container_name: claude
+    volumes:
+      - ../../sis:/workspace/backend
+      - ../../sis-frontend:/workspace/frontend
+      - claude:/root/.claude
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [claude-net]
+
+volumes:
+  claude:
+networks:
+  claude-net:

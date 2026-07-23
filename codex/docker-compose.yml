@@ -1,0 +1,19 @@
+services:
+  codex:
+    build: .
+    container_name: codex
+    volumes:
+      - ../../sis:/workspace/backend
+      - ../../sis-frontend:/workspace/frontend
+      - codex:/root/.codex
+    working_dir: /workspace
+    stdin_open: true
+    tty: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [codex-net]
+
+volumes:
+  codex:
+networks:
+  codex-net:
